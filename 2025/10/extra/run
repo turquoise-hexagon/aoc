@@ -74,7 +74,7 @@ output+='];'
 echo "$output" > solution.dzn
 
 minizinc                     \
-    --solver cp -p 8 -f      \
+    --solver cp -O0 -p 8 -f  \
     --no-output-comments     \
     --solution-separator  '' \
     --search-complete-msg '' \
