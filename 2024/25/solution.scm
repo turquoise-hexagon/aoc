@@ -30,4 +30,5 @@
     (product ls ks)))
 
 (let-values (((ls ks) (import-input)))
-  (print (solve ls ks)))
+  (let ((part (solve ls ks)))
+    (print part) (assert (= part 3608))))
