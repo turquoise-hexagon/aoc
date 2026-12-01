@@ -1,0 +1,27 @@
+(import
+  (chicken io)
+  (chicken sort)
+  (srfi 1)
+  (srfi 69))
+
+(define (import-input)
+  (let ((acc (make-hash-table)))
+    (for-each
+      (lambda (i)
+        (hash-table-update!/default acc (string->number i) add1 0))
+      (read-lines))
+    acc))
+
+(define (solve input proc)
+  (apply *
+    (take
+      (sort (hash-table-keys input)
+        (lambda (a b)
+          (proc
+            (hash-table-ref input a)
+            (hash-table-ref input b))))
+      3)))
+
+(let ((input (import-input)))
+  (print (solve input >))
+  (print (solve input <)))
