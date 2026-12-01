@@ -23,5 +23,7 @@
       3)))
 
 (let ((input (import-input)))
-  (print (solve input >))
-  (print (solve input <)))
+  (let ((part/1 (solve input >)))
+    (print part/1) (assert (= part/1 66505852)))
+  (let ((part/2 (solve input <)))
+    (print part/2) (assert (= part/2 192262290))))
