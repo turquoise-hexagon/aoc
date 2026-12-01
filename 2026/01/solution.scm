@@ -8,19 +8,20 @@
   (let ((acc (make-hash-table)))
     (for-each
       (lambda (i)
-        (hash-table-update!/default acc (string->number i) add1 0))
+        (hash-table-update!/default acc i add1 0))
       (read-lines))
     acc))
 
 (define (solve input proc)
   (apply *
-    (take
-      (sort (hash-table-keys input)
-        (lambda (a b)
-          (proc
-            (hash-table-ref input a)
-            (hash-table-ref input b))))
-      3)))
+    (map string->number
+      (take
+        (sort (hash-table-keys input)
+          (lambda (a b)
+            (proc
+              (hash-table-ref input a)
+              (hash-table-ref input b))))
+        3))))
 
 (let ((input (import-input)))
   (let ((part/1 (solve input >)))
