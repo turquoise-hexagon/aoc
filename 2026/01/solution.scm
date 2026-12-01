@@ -10,21 +10,16 @@
       (lambda (i)
         (hash-table-update! acc i add1))
       (read-lines))
-    acc))
+    (sort (hash-table-keys acc)
+      (lambda (a b)
+        (< (hash-table-ref acc a)
+           (hash-table-ref acc b))))))
 
-(define (solve input proc)
-  (apply *
-    (map string->number
-      (take
-        (sort (hash-table-keys input)
-          (lambda (a b)
-            (proc
-              (hash-table-ref input a)
-              (hash-table-ref input b))))
-        3))))
+(define (solve input)
+  (apply * (map string->number (take input 3))))
 
 (let* ((input (import-input))
-       (part/1 (solve input >))
-       (part/2 (solve input <)))
+       (part/1 (solve (reverse input)))
+       (part/2 (solve input)))
     (print part/1) (assert (= part/1 66505852))
     (print part/2) (assert (= part/2 192262290)))
