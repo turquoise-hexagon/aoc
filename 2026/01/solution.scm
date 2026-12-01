@@ -23,8 +23,8 @@
               (hash-table-ref input b))))
         3))))
 
-(let ((input (import-input)))
-  (let ((part/1 (solve input >)))
-    (print part/1) (assert (= part/1 66505852)))
-  (let ((part/2 (solve input <)))
-    (print part/2) (assert (= part/2 192262290))))
+(let* ((input (import-input))
+       (part/1 (solve input >))
+       (part/2 (solve input <)))
+    (print part/1) (assert (= part/1 66505852))
+    (print part/2) (assert (= part/2 192262290)))
