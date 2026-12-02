@@ -3,9 +3,13 @@
   (chicken sort)
   (srfi 13))
 
-(define-constant default #\r)
 (define-constant waypoints "roygbv")
-(define-constant waypoints-length (string-length waypoints))
+
+(define-constant default
+  (string-ref waypoints 0))
+
+(define-constant waypoints-length
+  (string-length waypoints))
 
 (define (import-input)
   (string->list (read-line)))
