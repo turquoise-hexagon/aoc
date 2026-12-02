@@ -3,26 +3,26 @@
   (chicken sort)
   (srfi 13))
 
-(define-constant waypoints "roygbv")
+(define-constant WAYPOINTS "roygbv")
 
 (define-constant default
-  (string-ref waypoints 0))
+  (string-ref WAYPOINTS 0))
 
 (define-constant waypoints-length
-  (string-length waypoints))
+  (string-length WAYPOINTS))
 
 (define (import-input)
   (string->list (read-line)))
 
 (define (distance a b)
-  (let ((_ (modulo (- (string-index waypoints a)
-                      (string-index waypoints b))
+  (let ((_ (modulo (- (string-index WAYPOINTS a)
+                      (string-index WAYPOINTS b))
                    waypoints-length)))
     (if (zero? _) waypoints-length _)))
 
 (define waypoints_
   (list->string
-    (sort (string->list waypoints)
+    (sort (string->list WAYPOINTS)
       (lambda (a b)
         (< (distance a default)
            (distance b default))))))
