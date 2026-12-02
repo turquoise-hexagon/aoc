@@ -20,18 +20,11 @@
                    waypoints-length)))
     (if (zero? _) waypoints-length _)))
 
-(define waypoints_
-  (list->string
-    (sort (string->list WAYPOINTS)
-      (lambda (a b)
-        (< (distance a default)
-           (distance b default))))))
-
 (define (reorganize input)
   (sort input
     (lambda (a b)
-      (> (string-index waypoints_ a)
-         (string-index waypoints_ b)))))
+      (> (distance a default)
+         (distance b default)))))
 
 (define (solve input)
   (let loop ((input input) (i default) (acc 0))
