@@ -1,0 +1,45 @@
+(import
+  (chicken io)
+  (euler))
+
+(define (import-input)
+  (list->array (map string->list (read-lines))))
+
+(define (test?/1 i j k l)
+  (and (= i k)
+       (< j l)))
+
+(define (test?/2 i j k l)
+  (and (<= i k)
+       (<  j l)))
+
+(define (search array i j k l)
+  (let* ((dx (- i k))
+         (dy (- j l))
+         (a (list (- i dy) (+ j dx)))
+         (b (list (- k dy) (+ l dx))))
+    (and (array-exists? array a)
+         (array-exists? array b)
+         (char=? (array-ref array a) #\#)
+         (char=? (array-ref array b) #\#))))
+
+(define (solve input proc)
+  (set! acc 0)
+  (apply
+    (lambda (h w)
+      (do ((i 0 (+ i 1))) ((= i h))
+        (do ((j 0 (+ j 1))) ((= j w))
+          (when (char=? (array-ref input (list i j)) #\#)
+            (do ((k i (+ k 1))) ((= k h))
+              (do ((l j (+ l 1))) ((= l w))
+                (when (char=? (array-ref input (list k l)) #\#)
+                  (when (and (proc i j k l) (search input i j k l))
+                    (set! acc (+ acc 1))))))))))
+    (array-dimensions input))
+  acc)
+
+(let* ((input (import-input))
+       (part/1 (solve input test?/1))
+       (part/2 (solve input test?/2)))
+  (print part/1) (assert (= part/1 303))
+  (print part/2) (assert (= part/2 1147)))
