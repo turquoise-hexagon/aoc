@@ -27,11 +27,7 @@
          (distance b default)))))
 
 (define (solve input)
-  (let loop ((input input) (i default) (acc 0))
-    (if (null? input)
-      acc
-      (let ((_ (car input)))
-        (loop (cdr input) _ (+ acc (distance _ i)))))))
+  (apply + (map distance input (cons default input))))
 
 (let* ((input/1 (import-input)) (input/2 (reorganize input/1))
        (part/1 (solve input/1))
