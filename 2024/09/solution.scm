@@ -1,0 +1,85 @@
+(import
+  (chicken io)
+  (chicken string))
+
+(define (import-input)
+  (map string->number (string-chop (read-line) 1)))
+
+(define (process lst)
+  (let ((acc (make-vector (apply + lst) #f)))
+    (let loop ((lst lst) (i 0) (ptr 0))
+      (if (null? lst)
+        acc
+        (let ((next (+ ptr (car lst))))
+          (when (even? i)
+            (let loop ((ptr ptr))
+              (when (< ptr next)
+                (vector-set! acc ptr (quotient i 2))
+                (loop (+ ptr 1)))))
+          (loop (cdr lst) (+ i 1) next))))))
+
+(define (compact! vec)
+  (let loop ((l 0) (h (- (vector-length vec) 1)))
+    (cond
+      ((>= l h))
+      ((vector-ref vec l) (loop (+ l 1) h))
+      ((vector-ref vec h)
+       (vector-set! vec l (vector-ref vec h))
+       (vector-set! vec h #f)
+       (loop (+ l 1) (- h 1)))
+      (else (loop l (- h 1))))))
+
+(define (solve/1 input)
+  (let ((vec (process input)))
+    (compact! vec)
+    (let ((len (vector-length vec)))
+      (let loop ((i 0) (acc 0))
+        (if (= i len)
+          acc
+          (let ((_ (vector-ref vec i)))
+            (loop (+ i 1) (if _ (+ acc (* i _)) acc))))))))
+
+(define (tables! lst vlen vptr vid vrem)
+  (let loop ((lst lst) (i 0) (ptr 0) (gap 0) (acc 0))
+    (if (null? lst)
+      acc
+      (let ((tmp (car lst)))
+        (if (even? i)
+          (begin
+            (vector-set!  vid acc (quotient i 2))
+            (vector-set! vlen acc tmp)
+            (vector-set! vptr acc ptr)
+            (vector-set! vrem acc gap)
+            (loop (cdr lst) (+ i 1) (+ ptr tmp) 0 (+ acc 1)))
+          (loop (cdr lst) (+ i 1) (+ ptr tmp) (+ gap tmp) acc))))))
+
+(define (place! vid vlen vptr vrem i)
+  (let* ((id  (vector-ref  vid i))
+         (len (vector-ref vlen i))
+         (m (let loop ((m 0))
+              (cond ((> m i) #f)
+                    ((>= (vector-ref vrem m) len) m)
+                    (else (loop (+ m 1))))))
+         (n (if m
+              (- (vector-ref vptr m)
+                 (vector-ref vrem m))
+              (vector-ref vptr i))))
+    (when m (vector-set! vrem m (- (vector-ref vrem m) len)))
+    (quotient (* id len (+ (* 2 n) (- len 1))) 2)))
+
+(define (solve/2 input)
+  (let* ((_    (quotient (+ (length input) 1) 2))
+         (vid  (make-vector _))
+         (vlen (make-vector _))
+         (vptr (make-vector _))
+         (vrem (make-vector _)))
+    (let loop ((i (- (tables! input vlen vptr vid vrem) 1)) (acc 0))
+      (if (< i 0)
+        acc
+        (loop (- i 1) (+ acc (place! vid vlen vptr vrem i)))))))
+
+(let* ((input (import-input))
+       (part/1 (solve/1 input))
+       (part/2 (solve/2 input)))
+  (print part/1) (assert (= part/1 6401092019345))
+  (print part/2) (assert (= part/2 6431472344710)))
