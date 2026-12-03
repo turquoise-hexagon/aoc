@@ -27,10 +27,11 @@
               (do ((l j (+ l 1))) ((= l w))
                 (when (char=? (array-ref input (list k l)) #\#)
                   (when (< j l)
-                    (when (and ( = i k) (check? input i j k l)) (set! acc/1 (+ acc/1 1)))
-                    (when (and (<= i k) (check? input i j k l)) (set! acc/2 (+ acc/2 1)))))))))))
+                    (cond
+                      ((and (= i k) (check? input i j k l)) (set! acc/1 (+ acc/1 1)))
+                      ((and (< i k) (check? input i j k l)) (set! acc/2 (+ acc/2 1))))))))))))
     (array-dimensions input))
-  (values acc/1 acc/2))
+  (values acc/1 (+ acc/1 acc/2)))
 
 (let ((input (import-input)))
   (let-values (((part/1 part/2) (solve input)))
