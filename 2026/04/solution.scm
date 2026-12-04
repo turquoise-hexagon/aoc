@@ -9,17 +9,15 @@
     (let loop ((i 0))
       (if (= i n)
         #t
-        (if (let loop ((i i) (prv (string-ref str i)))
-              (if (< i len)
-                (let ((cur (string-ref str i)))
-                  (cond
-                    ((char=? cur #\?) (loop (+ i n) prv))
-                    ((char=? cur prv) (loop (+ i n) prv))
-                    ((char=? prv #\?) (loop (+ i n) cur))
-                    (else #f)))
-                #t))
-          (loop (+ i 1))
-          #f)))))
+        (let subloop ((j i) (prv (string-ref str i)))
+          (if (< j len)
+            (let ((cur (string-ref str j)))
+              (cond
+                ((char=? cur #\?) (subloop (+ j n) prv))
+                ((char=? cur prv) (subloop (+ j n) prv))
+                ((char=? prv #\?) (subloop (+ j n) cur))
+                (else #f)))
+            (loop (+ i 1))))))))
 
 (define (compute str)
   (let loop ((i 1))
