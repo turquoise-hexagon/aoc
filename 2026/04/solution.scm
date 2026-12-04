@@ -20,10 +20,8 @@
             (loop (+ i 1))))))))
 
 (define (compute str)
-  (let loop ((i 1))
-    (if (test? str i)
-      i
-      (loop (+ i 1)))))
+  (do ((i 1 (+ i 1)))
+    ((test? str i) i)))
 
 (define (solve input)
   (apply + (map compute input)))
