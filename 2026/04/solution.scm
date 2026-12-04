@@ -9,7 +9,7 @@
     (let loop ((i 0))
       (if (= i n)
         #t
-        (let subloop ((j i) (t (string-ref str i)))
+        (let subloop ((j (+ i n)) (t (string-ref str i)))
           (if (< j len)
             (let ((_ (string-ref str j)))
               (cond
