@@ -4,7 +4,7 @@
 (define (import-input)
   (list->vector (map list->vector (map string->list (read-lines)))))
 
-(define (check? v h w i j k l)
+(define-inline (check?)
   (let* ((dx (- i k))
          (dy (- j l))
          (a (- i dy)) (b (+ j dx))
@@ -28,8 +28,8 @@
               (when (char=? (vector-ref (vector-ref v k) l) #\#)
                 (when (< j l)
                   (cond
-                    ((and (= i k) (check? v h w i j k l)) (set! acc/1 (+ acc/1 1)))
-                    ((and (< i k) (check? v h w i j k l)) (set! acc/2 (+ acc/2 1))))))))))))
+                    ((and (= i k) (check?)) (set! acc/1 (+ acc/1 1)))
+                    ((and (< i k) (check?)) (set! acc/2 (+ acc/2 1))))))))))))
   (values acc/1 (+ acc/1 acc/2)))
 
 (let ((input (import-input)))
