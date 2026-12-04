@@ -9,13 +9,13 @@
     (let loop ((i 0))
       (if (= i n)
         #t
-        (let subloop ((j i) (prv (string-ref str i)))
+        (let subloop ((j i) (t (string-ref str i)))
           (if (< j len)
-            (let ((cur (string-ref str j)))
+            (let ((_ (string-ref str j)))
               (cond
-                ((char=? cur #\?) (subloop (+ j n) prv))
-                ((char=? cur prv) (subloop (+ j n) prv))
-                ((char=? prv #\?) (subloop (+ j n) cur))
+                ((char=? _ #\?) (subloop (+ j n) t))
+                ((char=? _   t) (subloop (+ j n) t))
+                ((char=? t #\?) (subloop (+ j n) _))
                 (else #f)))
             (loop (+ i 1))))))))
 
