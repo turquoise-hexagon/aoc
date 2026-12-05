@@ -38,7 +38,7 @@
       acc
       (loop (fx/ n 8) (fx* mul 10) (fx+ acc (fx* mul (fxmod n 8)))))))
 
-(define (result vec)
+(define (accumulate vec)
   (do ((i 0 (fx+ i 1))
        (acc 0 (if (vector-ref vec i)
                 (fx+ acc i)
@@ -54,7 +54,7 @@
           (lambda (instruction)
             (loop (fx+ i 1) (instruction value)))
           input)))
-    (result mem)))
+    (accumulate mem)))
 
 (define (solve/2 input)
   (let ((mem (make-vector LIMIT #f)))
@@ -67,7 +67,7 @@
               (unless (vector-ref mem _)
                 (loop _))))
           input)))
-    (result mem)))
+    (accumulate mem)))
 
 (let* ((input (import-input))
        (part/1 (solve/1 input 3))
