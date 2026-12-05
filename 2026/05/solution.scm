@@ -2,21 +2,20 @@
   (chicken io)
   (chicken irregex)
   (chicken string)
-  (srfi 69)
-  (matchable))
+  (srfi 69))
 
 (define (parse str)
   (cond
     ((irregex-match "([0-9]+)->([0-9]+)" str) =>
      (lambda (match)
-       `(,(string->number (irregex-match-substring match 1))
-         ,(string->number (irregex-match-substring match 2)))))
-    ((irregex-match "([/*])([0-9]+)" str) =>
-     (lambda (match)
-       `(,(string->symbol (irregex-match-substring match 1))
-         ,(string->number (irregex-match-substring match 2)))))
-    ((irregex-match "([a-z]+)" str) => (lambda (match) (string->symbol (irregex-match-substring match 1))))
-    ((irregex-match "([0-9]+)" str) => (lambda (match) (string->number (irregex-match-substring match 1))))))
+       (let ((a (string->number (irregex-match-substring match 1)))
+             (b (string->number (irregex-match-substring match 2))))
+         (lambda (n) (replace n a b)))))
+    ((irregex-match "[/]([0-9]+)" str) => (lambda (match) (let ((a (string->number (irregex-match-substring match 1)))) (lambda (n) (quotient n a)))))
+    ((irregex-match "[*]([0-9]+)" str) => (lambda (match) (let ((a (string->number (irregex-match-substring match 1)))) (lambda (n) (*        n a)))))
+    ((irregex-match  "oct" str) (lambda (n) (octal n))) 
+    ((irregex-match "bksp" str) (lambda (n) (quotient n 10)))
+    (else (let ((a (string->number str))) (lambda (n) (+ (* n 10) a))))))
 
 (define (import-input)
   (map parse (string-split (read-line) " []")))
@@ -37,15 +36,6 @@
       acc
       (loop (quotient n 8) (* mul 10) (+ acc (* mul (modulo n 8)))))))
 
-(define (compute instruction n)
-  (match instruction
-    (('* a) (* n a))
-    (('/ a) (quotient n a))
-    ((a b) (replace n a b))
-    ('oct (octal n))
-    ('bksp (quotient n 10))
-    (a (+ (* n 10) a))))
-
 (define (solve/1 input n)
   (let ((acc (make-hash-table)))
     (let loop ((i 0) (value 0))
@@ -53,7 +43,7 @@
         (hash-table-set! acc value #t)
         (for-each
           (lambda (instruction)
-            (loop (+ i 1) (compute instruction value)))
+            (loop (+ i 1) (instruction value)))
           input)))
     (apply + (hash-table-keys acc))))
 
@@ -64,7 +54,7 @@
         (hash-table-set! acc value #t)
         (for-each
           (lambda (instruction)
-            (let ((_ (compute instruction value)))
+            (let ((_ (instruction value)))
               (unless (hash-table-exists? acc _)
                 (loop _))))
           input)))
