@@ -1,6 +1,6 @@
 (import
-  (chicken io)
-  (chicken fixnum))
+  (chicken fixnum)
+  (chicken io))
 
 (define (import-input)
   (list->vector (map list->vector (map string->list (read-lines)))))
