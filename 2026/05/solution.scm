@@ -58,16 +58,15 @@
     (apply + (hash-table-keys acc))))
 
 (define (solve/2 input)
-  (let ((acc (make-hash-table)) (mem (make-hash-table)))
+  (let ((acc (make-hash-table)))
     (let loop ((value 0))
       (unless (> value 9999)
         (hash-table-set! acc value #t)
         (for-each
           (lambda (instruction)
-            (let ((id (list instruction value)))
-              (unless (hash-table-exists? mem id)
-                (hash-table-set! mem id #t)
-                (loop (compute instruction value)))))
+            (let ((_ (compute instruction value)))
+              (unless (hash-table-exists? acc _)
+                (loop _))))
           input)))
     (apply + (hash-table-keys acc))))
 
