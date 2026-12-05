@@ -2,8 +2,9 @@
   (chicken fixnum)
   (chicken io)
   (chicken irregex)
-  (chicken string)
-  (srfi 69))
+  (chicken string))
+
+(define-constant LIMIT #e1e5)
 
 (define (parse str)
   (cond
@@ -37,29 +38,36 @@
       acc
       (loop (fx/ n 8) (fx* mul 10) (fx+ acc (fx* mul (fxmod n 8)))))))
 
+(define (result vec)
+  (do ((i 0 (fx+ i 1))
+       (acc 0 (if (vector-ref vec i)
+                (fx+ acc i)
+                acc)))
+    ((fx= i LIMIT) acc)))
+
 (define (solve/1 input n)
-  (let ((acc (make-hash-table)))
+  (let ((mem (make-vector LIMIT #f)))
     (let loop ((i 0) (value 0))
       (unless (fx> i n)
-        (hash-table-set! acc value #t)
+        (vector-set! mem value #t)
         (for-each
           (lambda (instruction)
             (loop (fx+ i 1) (instruction value)))
           input)))
-    (apply + (hash-table-keys acc))))
+    (result mem)))
 
 (define (solve/2 input)
-  (let ((acc (make-hash-table)))
+  (let ((mem (make-vector LIMIT #f)))
     (let loop ((value 0))
       (unless (fx> value 9999)
-        (hash-table-set! acc value #t)
+        (vector-set! mem value #t)
         (for-each
           (lambda (instruction)
             (let ((_ (instruction value)))
-              (unless (hash-table-exists? acc _)
+              (unless (vector-ref mem _)
                 (loop _))))
           input)))
-    (apply + (hash-table-keys acc))))
+    (result mem)))
 
 (let* ((input (import-input))
        (part/1 (solve/1 input 3))
