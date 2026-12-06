@@ -84,17 +84,6 @@
 (define (r lst)
   (apply map list (reverse lst)))
 
-(define (generate array)
-  (let* ((a (array->list array))
-         (b (r a))
-         (c (r b))
-         (d (r c))
-         (e (f d))
-         (f (r e))
-         (g (r f))
-         (h (r g)))
-    (map list->array (list a b c d e f g h))))
-
 (define (locate array value)
   (find
     (lambda (coords)
@@ -102,18 +91,17 @@
     (array-indexes array)))
 
 (define (solve/2 input)
-  (let loop ((arrays (generate input)))
-    (bind (array . arrays) arrays
-      (let* ((diff (map - (locate array 1) coords-1))
-             (b (map + diff coords-2))
-             (c (map + diff coords-3)))
-        (if (and (array-exists? array b) (= (array-ref array b) 2)
-                 (array-exists? array c) (= (array-ref array c) 3))
-          (bind (x y) (map - (locate array 2026) diff)
-            (string-append
-              (number->string x) ","
-              (number->string y)))
-          (loop arrays))))))
+  (let loop ((array input) (transformations (list r r r f r r r)))
+    (let* ((diff (map - (locate array 1) coords-1))
+           (b (map + diff coords-2))
+           (c (map + diff coords-3)))
+      (if (and (array-exists? array b) (= (array-ref array b) 2)
+               (array-exists? array c) (= (array-ref array c) 3))
+        (bind (x y) (map - (locate array 2026) diff)
+          (string-append
+            (number->string x) ","
+            (number->string y)))
+        (loop (list->array ((car transformations) (array->list array))) (cdr transformations))))))
 
 (let* ((input (import-input))
        (part/1 (solve/1 input))
