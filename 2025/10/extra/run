@@ -71,13 +71,10 @@ for pb in "${input[@]}"; {
 
 output+='];'
 
-echo "$output" > solution.dzn
-
-minizinc                     \
+echo "$output" |
+    minizinc                 \
     --solver cp -O0 -p 8 -f  \
     --no-output-comments     \
     --solution-separator  '' \
     --search-complete-msg '' \
-    solution.mzn solution.dzn
-
-rm -f solution.dzn
+    solution.mzn -
