@@ -17,10 +17,10 @@
     ((< i len) (string-ref seed i))))
 
 (define (solve seed a b)
-  (let ((lim (- (+ a b) 1)) (len (string-length seed)))
-    (do ((i (- a 1) (+ i 1))
+  (let ((lim (- a 1)) (len (string-length seed)))
+    (do ((i (- (+ a b) 2) (- i 1))
          (acc '() (cons (compute seed len i) acc)))
-      ((= i lim) (list->string (reverse acc))))))
+      ((< i lim) (list->string acc)))))
 
 (let-values (((seed a b) (import-input)))
   (let ((part/1 (solve seed (+ a #e0e14) b))
