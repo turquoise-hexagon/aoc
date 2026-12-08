@@ -6,6 +6,9 @@
   (srfi 69)
   (matchable))
 
+(define-constant target/1 "SHOVEL")
+(define-constant target/2 "X")
+
 (let ((model (make-hash-table)))
   (define (add! . lst)
     (hash-table-set! model (apply string-append lst) #t))
@@ -35,8 +38,8 @@
          (add! "constraint " a "_y * 2 = " b "_y + " c "_y;"))))
     (read-lines))
   (for-each print (hash-table-keys model))
-  (print "output[show(round(SHOVEL_x)) ++ \",\" ++ show(round(SHOVEL_y))];")
+  (print "output[show(round("target/1"_x)) ++ \",\" ++ show(round("target/1"_y))];")
   (print "output[\"\\n\"];")
-  (print "output[show(round(     X_x)) ++ \",\" ++ show(round(     X_y))];"))
+  (print "output[show(round("target/2"_x)) ++ \",\" ++ show(round("target/2"_y))];"))
 
 ; vim: ft=scheme
