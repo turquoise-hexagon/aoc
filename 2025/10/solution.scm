@@ -15,9 +15,6 @@
       (map string->number (string-split i "(),")))
     lst))
 
-(define (parse-joltage str)
-  (list->vector (map string->number (string-split str "{},"))))
-
 (define (import-input)
   (map
     (lambda (i)
