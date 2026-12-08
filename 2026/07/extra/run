@@ -3,8 +3,9 @@
 set -e
 
 ./convert < ../input |
-    minizinc -                   \
+    minizinc                     \
         --solver float -p 8 -f   \
         --no-output-comments     \
         --solution-separator  '' \
-        --search-complete-msg ''
+        --search-complete-msg '' \
+        -
