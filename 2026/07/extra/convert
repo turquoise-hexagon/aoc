@@ -38,8 +38,9 @@
          (add! "constraint " a "_y * 2 = " b "_y + " c "_y;"))))
     (read-lines))
   (for-each print (hash-table-keys model))
-  (print "output[show(round("target/1"_x)) ++ \",\" ++ show(round("target/1"_y))];")
-  (print "output[\"\\n\"];")
-  (print "output[show(round("target/2"_x)) ++ \",\" ++ show(round("target/2"_y))];"))
+  (print
+    "output[show(round("target/1"_x)) ++ \",\" ++ show(round("target/1"_y))];"
+    "output[\"\\n\"];"
+    "output[show(round("target/2"_x)) ++ \",\" ++ show(round("target/2"_y))];"))
 
 ; vim: ft=scheme
