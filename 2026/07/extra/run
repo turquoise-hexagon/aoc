@@ -2,13 +2,9 @@
 
 set -e
 
-./convert < ../input > solution.mzn
-
-minizinc                     \
-    --solver float -p 8 -f   \
-    --no-output-comments     \
-    --solution-separator  '' \
-    --search-complete-msg '' \
-    solution.mzn
-
-rm -f solution.mzn
+./convert < ../input |
+    minizinc -                   \
+        --solver float -p 8 -f   \
+        --no-output-comments     \
+        --solution-separator  '' \
+        --search-complete-msg ''
