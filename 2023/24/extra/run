@@ -2,13 +2,10 @@
 
 set -e
 
-./convert < ../input > solution.dzn
-
-minizinc                     \
+./convert < ../input |
+    minizinc                 \
     --solver cp -p 8 -f      \
     --no-output-comments     \
     --solution-separator  '' \
     --search-complete-msg '' \
-    solution.mzn solution.dzn
-
-rm -f solution.dzn
+    solution.mzn -
