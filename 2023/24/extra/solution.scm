@@ -10,9 +10,10 @@
     (read-lines)))
 
 (define (generate-minizinc input)
-  (print "N = " (length input) ";")
-  (print "COORDS =     [|" (string-intersperse (map  car input) "|") "|];")
-  (print "VELOCITIES = [|" (string-intersperse (map cadr input) "|") "|];"))
+  (print
+    "N=" (length input) ";"
+    "COORDS=[|"     (string-intersperse (map  car input) "|") "|];"
+    "VELOCITIES=[|" (string-intersperse (map cadr input) "|") "|];"))
 
 (let ((input (import-input)))
   (with-output-to-pipe "         \
