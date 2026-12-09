@@ -1,7 +1,6 @@
 (import
   (chicken io)
-  (chicken string)
-  (euler))
+  (chicken string))
 
 (define (import-input)
   (apply
