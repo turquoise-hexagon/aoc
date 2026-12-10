@@ -84,8 +84,7 @@
        (lambda (flag coords)
          (if (zero? (array-ref array coords))
            (let loop
-             ((directions (hash-table-keys DIRECTIONS))
-              (part-2 part-2)
+             ((directions (hash-table-keys DIRECTIONS)) (part-2 part-2)
               (count-blocked 0)
               (count-allowed 0)
               (blocked 0)
