@@ -37,8 +37,8 @@
 
 (define (solve/2 input n)
   (compute
-    (foldl
-      (lambda (acc i)
+    (foldr
+      (lambda (i acc)
         (bind (_ _ a operator b . comparison) i
           (let ((nxt (if (string? a)
                        (map (lambda (i) (+ (- i b) 0)) (identity acc))
@@ -53,7 +53,7 @@
                          (r (filter (lambda (i) (> i tmp)) r))
                          (m (append l r)))
                     (append l (if (even? (length m)) '() (list tmp)) r))))))))
-      (list n (+ n 1)) (reverse input))))
+      (list n (+ n 1)) input)))
 
 (let* ((input (import-input))
        (part/1 (solve/1 input 2026))
