@@ -12,6 +12,11 @@
     ( 0  1)
     ( 1  0)))
 
+(define-constant _# (char->integer #\#))
+(define-constant _. (char->integer #\.))
+(define-constant _@ (char->integer #\@))
+(define-constant _S (char->integer #\S))
+
 (define (coords+ a b)
   (list (fx+ (car  a) (car  b))
         (fx+ (cadr a) (cadr b))))
@@ -32,18 +37,18 @@
       (lambda (i acc)
         (if (string=? i "")
           (cons '() acc)
-          (cons (cons (string->list i) (car acc)) (cdr acc))))
+          (cons (cons (map char->integer (string->list i)) (car acc)) (cdr acc))))
       '(()) (read-lines))))
 
 (define (find-coords array value)
   (filter
     (lambda (coords)
-      (char=? (array-ref array coords) value))
+      (fx= (array-ref array coords) value))
     (array-indexes array)))
 
 (define (_distances! array acc robot)
   (let loop ((coords robot) (distance 0))
-    (unless (char=? (array-ref array coords) #\#)
+    (unless (fx= (array-ref array coords) _#)
       (when (fx< distance (array-ref acc coords))
         (array-set! acc coords distance)
         (let ((next (fx+ distance 1)))
@@ -57,7 +62,7 @@
     (for-each
       (lambda (robot)
         (_distances! array acc robot))
-      (find-coords array #\@))
+      (find-coords array _@))
     acc))
 
 (define (_compare? shelters robots)
@@ -81,7 +86,7 @@
         '()
         (let* ((robot (car robots)) (next (coords+ robot offsets)))
           (cons
-            (if (char=? (array-ref array next) #\#)
+            (if (fx= (array-ref array next) _#)
               robot
               next)
             (loop (cdr robots))))))))
@@ -103,13 +108,13 @@
 
 (define (A* array)
   (let* ((cache (make-hash-table))
-         (robots   (find-coords array #\@))
-         (shelters (find-coords array #\S)))
+         (robots   (find-coords array _@))
+         (shelters (find-coords array _S)))
     (let loop ((queue (priority-queue-insert (priority-queue (lambda (a b) (compare? shelters a b))) (cons 0 robots))))
       (let* ((_ (priority-queue-first queue))
              (distance (car _))
              (robots   (cdr _)))
-        (if (every (lambda (robot) (char=? (array-ref array robot) #\S)) robots)
+        (if (every (lambda (robot) (fx= (array-ref array robot) _S)) robots)
           distance
           (loop
             (foldl
@@ -132,7 +137,7 @@
           (map
             (lambda (shelter)
               (array-ref distances shelter))
-            (find-coords array #\S))))
+            (find-coords array _S))))
       input (map distances input))))
 
 (define (solve/2 input)
