@@ -100,10 +100,7 @@
 
 (define (id robots)
   (string-intersperse
-    (map
-      (lambda (robot)
-        (number->string (cantor robot)))
-      robots)
+    (map (lambda (robot) (number->string (cantor robot))) robots)
     " "))
 
 (define (A* array)
