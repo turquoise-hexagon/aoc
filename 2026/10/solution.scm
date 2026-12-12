@@ -106,13 +106,13 @@
 (define (A* array)
   (let* ((cache (make-hash-table))
          (robots   (find-coords array _@))
-         (shelters (find-coords array _S)))
+         (shelters (find-coords array _S))
+         (done? (list-of? (lambda (robot) (fx= (array-ref array robot) _S)))))
     (let loop ((queue (priority-queue-insert (priority-queue (lambda (a b) (compare? shelters a b))) (cons 0 robots))))
       (let* ((_ (priority-queue-first queue))
              (distance (car _))
              (robots   (cdr _)))
-        (if (every (lambda (robot) (fx= (array-ref array robot) _S)) robots)
-          distance
+        (if (done? robots) distance
           (loop
             (foldl
               (lambda (queue next)
