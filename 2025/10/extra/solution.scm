@@ -36,7 +36,7 @@
         Bs))))
 
 (define (process-Js Js NB_Js)
-  (apply string-append (flatten (map (lambda (i) (make-J i NB_Js)) Js))))
+  (apply string-append (join (map (lambda (i) (make-J i NB_Js)) Js))))
 
 (define (generate-minizinc input)
   (let* ((Js (map car input))
