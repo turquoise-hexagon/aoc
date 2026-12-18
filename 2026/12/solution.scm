@@ -40,10 +40,9 @@
   (alist->hash-table
     (hash-table-fold doors
       (lambda (directions positions acc)
-        (let ((id (list (map - directions) (map + positions directions))))
-          (if (hash-table-exists? cache id)
-            (cons (cons directions (hash-table-ref cache id)) acc)
-            acc))) '())))
+        (let ((_ (hash-table-ref/default cache (list (map - directions) (map + positions directions)) #f)))
+          (if _ (cons (cons directions _) acc) acc)))
+      '())))
 
 (define (compute room doors steps directions)
   (let ((cache (make-hash-table)))
